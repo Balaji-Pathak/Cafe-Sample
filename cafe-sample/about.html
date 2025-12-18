@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunny Cafe — Our Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'coffee': {
+              'light': '#f5e9dc',
+              'medium': '#d4b896',
+              'dark': '#8b5a2b',
+              'darker': '#5d4037',
+            },
+            'sunny': {
+              'yellow': '#ffd54f',
+              'orange': '#ffb74d',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'slide-in-left': 'slideInLeft 0.7s ease-out',
+            'slide-in-right': 'slideInRight 0.7s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            slideInLeft: {
+              '0%': { transform: 'translateX(-20px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            slideInRight: {
+              '0%': { transform: 'translateX(20px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #ffb74d;
+    }
+  </style>
+</head>
+<body class="bg-coffee-light text-coffee-darker font-poppins">
+  <!-- Header -->
+  <!-- Header (responsive) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="logo text-2xl md:text-3xl font-bold text-coffee-darker">
+        <a href="index.html" class="flex items-center gap-2"><span class="text-sunny-orange">Sunny</span> Cafe</a>
+      </h1>
+
+      <nav id="mainNav" class="hidden md:flex nav items-center space-x-4 md:space-x-8">
+        <a href="index.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Home</a>
+        <a href="menu.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Menu</a>
+        <a href="gallery.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Food</a>
+        <a href="about.html" class="text-sunny-orange font-semibold border-b-2 border-sunny-orange">About</a>
+        <a href="contact.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Contact</a>
+        <a href="#" class="bg-coffee-dark text-white px-4 py-2 rounded-full hover:bg-sunny-orange transition-all duration-300">Order Online</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="navToggle" aria-expanded="false" aria-label="Open menu" class="p-2 rounded-md focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white/95 w-full">
+      <div class="p-6">
+        <nav class="flex flex-col space-y-4">
+          <a href="index.html" class="text-coffee-dark text-lg">Home</a>
+          <a href="menu.html" class="text-coffee-dark text-lg">Menu</a>
+          <a href="gallery.html" class="text-coffee-dark text-lg">Food</a>
+          <a href="about.html" class="text-coffee-dark text-lg">About</a>
+          <a href="contact.html" class="text-coffee-dark text-lg">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative py-12 md:py-20 bg-gradient-to-r from-coffee-dark to-coffee-darker text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">Our Story</h1>
+      <p class="text-xl max-w-3xl mx-auto animate-slide-up">From a small dream to your favorite neighborhood cafe - discover the journey of Sunny Cafe.</p>
+    </div>
+  </section>
+
+  <!-- Founder Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Meet Our Founder</h2>
+      
+      <div class="flex flex-col lg:flex-row items-center gap-12 mb-16">
+        <div class="lg:w-1/3 animate-slide-in-left">
+          <div class="relative">
+            <div class="absolute -inset-4 bg-sunny-orange/20 rounded-3xl transform rotate-3"></div>
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=800&auto=format&fit=crop" 
+                 alt="Maria Torres - Founder" 
+                 class="relative rounded-2xl shadow-xl w-full">
+          </div>
+          <div class="mt-6 text-center">
+            <h4 class="text-xl font-bold">Maria Torres</h4>
+            <p class="text-coffee-medium">Founder & Head Barista</p>
+            <div class="flex justify-center mt-4 space-x-4">
+              <a href="#" class="text-coffee-dark hover:text-sunny-orange"><i class="fab fa-instagram text-xl"></i></a>
+              <a href="#" class="text-coffee-dark hover:text-sunny-orange"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="lg:w-2/3 animate-slide-in-right">
+          <h3 class="text-2xl font-bold mb-6 text-coffee-darker">A Dream Brewed to Perfection</h3>
+          <p class="text-lg mb-6">Maria opened Sunny Cafe in 2018 with a simple yet powerful vision: to create a welcoming space where people could slow down, connect, and enjoy exceptional coffee and baked goods made with care.</p>
+          <p class="text-lg mb-6">A former pastry chef trained in Paris, Maria combines European baking techniques with local ingredients to create our signature pastries. Her commitment to quality extends from selecting single-origin coffee beans to personally training every barista on our team.</p>
+          
+          <blockquote class="border-l-4 border-sunny-orange pl-6 italic text-xl mb-8">
+            "Good coffee has the power to bring people together. At Sunny Cafe, we're not just serving drinks; we're crafting experiences and building community."
+            <footer class="text-lg font-semibold mt-2 not-italic">— Maria Torres</footer>
+          </blockquote>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            <div class="text-center p-4 bg-coffee-light rounded-xl">
+              <div class="text-2xl font-bold text-sunny-orange mb-1">7</div>
+              <div class="text-sm text-coffee-dark">Years in Business</div>
+            </div>
+            <div class="text-center p-4 bg-coffee-light rounded-xl">
+              <div class="text-2xl font-bold text-sunny-orange mb-1">15+</div>
+              <div class="text-sm text-coffee-dark">Local Suppliers</div>
+            </div>
+            <div class="text-center p-4 bg-coffee-light rounded-xl">
+              <div class="text-2xl font-bold text-sunny-orange mb-1">5000+</div>
+              <div class="text-sm text-coffee-dark">Happy Customers</div>
+            </div>
+            <div class="text-center p-4 bg-coffee-light rounded-xl">
+              <div class="text-2xl font-bold text-sunny-orange mb-1">12</div>
+              <div class="text-sm text-coffee-dark">Team Members</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="py-16 bg-coffee-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Our Journey</h2>
+      
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Timeline line -->
+        <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-coffee-medium hidden md:block"></div>
+        
+        <!-- Timeline items -->
+        <div class="space-y-12">
+          <!-- Item 1 -->
+          <div class="flex flex-col md:flex-row items-center animate-slide-in-left">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold text-coffee-darker mb-2">The Beginning</h3>
+                <p class="text-coffee-dark mb-2">2018</p>
+                <p>Maria opens the first Sunny Cafe with just four tables and a dream. The initial menu features five coffee drinks and three pastry options.</p>
+              </div>
+            </div>
+            <div class="timeline-dot mx-auto md:mx-0"></div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="flex flex-col md:flex-row items-center animate-slide-in-right">
+            <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+            <div class="timeline-dot mx-auto md:mx-0"></div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold text-coffee-darker mb-2">Expansion</h3>
+                <p class="text-coffee-dark mb-2">2020</p>
+                <p>Despite pandemic challenges, we expand our space and add outdoor seating. Our breakfast menu launches to critical acclaim.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 3 -->
+          <div class="flex flex-col md:flex-row items-center animate-slide-in-left">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold text-coffee-darker mb-2">Sustainability Focus</h3>
+                <p class="text-coffee-dark mb-2">2022</p>
+                <p>We transition to 100% compostable packaging and establish partnerships with local organic farms for our ingredients.</p>
+              </div>
+            </div>
+            <div class="timeline-dot mx-auto md:mx-0"></div>
+            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+          </div>
+          
+          <!-- Item 4 -->
+          <div class="flex flex-col md:flex-row items-center animate-slide-in-right">
+            <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+            <div class="timeline-dot mx-auto md:mx-0"></div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <h3 class="text-xl font-bold text-coffee-darker mb-2">Community Recognition</h3>
+                <p class="text-coffee-dark mb-2">2024</p>
+                <p>Sunny Cafe wins "Best Neighborhood Cafe" award and launches community events including weekly open mic nights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Our Values</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-8 bg-coffee-light rounded-2xl hover:shadow-xl transition-all duration-500 animate-slide-in-left">
+          <div class="w-20 h-20 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-leaf text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Sustainability</h3>
+          <p class="text-coffee-dark">We source locally, reduce waste, and use eco-friendly packaging to minimize our environmental footprint.</p>
+        </div>
+        
+        <div class="text-center p-8 bg-coffee-light rounded-2xl hover:shadow-xl transition-all duration-500 animate-slide-up">
+          <div class="w-20 h-20 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-heart text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Quality</h3>
+          <p class="text-coffee-dark">Every cup and pastry is crafted with premium ingredients and attention to detail for an exceptional experience.</p>
+        </div>
+        
+        <div class="text-center p-8 bg-coffee-light rounded-2xl hover:shadow-xl transition-all duration-500 animate-slide-in-right">
+          <div class="w-20 h-20 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-users text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Community</h3>
+          <p class="text-coffee-dark">We're more than a cafe - we're a gathering place that supports local artists, musicians, and neighbors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-16 bg-coffee-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Meet The Team</h2>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center animate-zoom-in">
+          <div class="w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-lg">
+            <img src="https://images.unsplash.com/photo-1562788869-4ed32648eb72?q=80&w=400&auto=format&fit=crop" 
+                 alt="Alex - Head Barista" 
+                 class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold">Alex Chen</h4>
+          <p class="text-coffee-medium mb-2">Head Barista</p>
+          <p class="text-sm text-coffee-dark">Coffee competition champion with 8 years experience</p>
+        </div>
+        
+        <div class="text-center animate-zoom-in" style="animation-delay: 0.1s">
+          <div class="w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-lg">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=400&auto=format&fit=crop" 
+                 alt="Sophia - Pastry Chef" 
+                 class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold">Sophia Rodriguez</h4>
+          <p class="text-coffee-medium mb-2">Pastry Chef</p>
+          <p class="text-sm text-coffee-dark">Trained in Paris, creates our daily baked goods</p>
+        </div>
+        
+        <div class="text-center animate-zoom-in" style="animation-delay: 0.2s">
+          <div class="w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-lg">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=400&auto=format&fit=crop" 
+                 alt="Jamal - Manager" 
+                 class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold">Jamal Williams</h4>
+          <p class="text-coffee-medium mb-2">Cafe Manager</p>
+          <p class="text-sm text-coffee-dark">Ensures every guest has a perfect experience</p>
+        </div>
+        
+        <div class="text-center animate-zoom-in" style="animation-delay: 0.3s">
+          <div class="w-40 h-40 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-lg">
+            <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=400&auto=format&fit=crop" 
+                 alt="Elena - Barista" 
+                 class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold">Elena Petrov</h4>
+          <p class="text-coffee-medium mb-2">Barista & Trainer</p>
+          <p class="text-sm text-coffee-dark">Latte art specialist and customer favorite</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-coffee-darker text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-2xl font-bold mb-4">
+            <span class="text-sunny-orange">Sunny</span> Cafe
+          </h4>
+          <p class="text-coffee-light">Warm coffee, fresh pastries, and cozy vibes since 2018.</p>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Home</a></li>
+            <li><a href="menu.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Full Menu</a></li>
+            <li><a href="gallery.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Food Gallery</a></li>
+            <li><a href="contact.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Visit Us</h5>
+          <p class="text-coffee-light">123 Sunny Street<br>Hometown, Country</p>
+          <p class="text-coffee-light mt-2">Open: Mon-Sat 7am-5pm</p>
+        </div>
+      </div>
+      <div class="text-center mt-8 pt-8 border-t border-coffee-dark/30">
+        <p>© 2025 Sunny Cafe — Crafted with <i class="fas fa-heart text-red-500 mx-1"></i> and fresh coffee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe elements for scroll animations
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+    
+    // Mobile nav toggle (expand/collapse, pushes content)
+    (function(){
+      const toggle = document.getElementById('navToggle');
+      const mobile = document.getElementById('mobileNav');
+      if (!toggle || !mobile) return;
+      const hamburgerSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
+      const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>';
+      function open(){ mobile.style.maxHeight = mobile.scrollHeight + 'px'; toggle.setAttribute('aria-expanded','true'); toggle.innerHTML = closeSVG; }
+      function close(){ mobile.style.maxHeight = '0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; }
+      toggle.innerHTML = hamburgerSVG;
+      toggle.addEventListener('click', ()=> { if(mobile.style.maxHeight && mobile.style.maxHeight !== '0px') close(); else open(); });
+      mobile.querySelectorAll('a').forEach(a=> a.addEventListener('click', close));
+      window.addEventListener('resize', ()=>{ if(window.innerWidth>=768){ mobile.style.maxHeight='0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; } });
+    })();
+  </script>
+</body>
+</html>

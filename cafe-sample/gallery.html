@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunny Cafe — Food Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'coffee': {
+              'light': '#f5e9dc',
+              'medium': '#d4b896',
+              'dark': '#8b5a2b',
+              'darker': '#5d4037',
+            },
+            'sunny': {
+              'yellow': '#ffd54f',
+              'orange': '#ffb74d',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'zoom-in': 'zoomIn 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            zoomIn: {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .lightbox-overlay {
+      background-color: rgba(0, 0, 0, 0.9);
+    }
+  </style>
+</head>
+<body class="bg-coffee-light text-coffee-darker font-poppins">
+  <!-- Header (responsive) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="logo text-2xl md:text-3xl font-bold text-coffee-darker">
+        <a href="index.html" class="flex items-center gap-2"><span class="text-sunny-orange">Sunny</span> Cafe</a>
+      </h1>
+
+      <nav id="mainNav" class="hidden md:flex nav items-center space-x-4 md:space-x-8">
+        <a href="index.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Home</a>
+        <a href="menu.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Menu</a>
+        <a href="gallery.html" class="text-sunny-orange font-semibold">Food</a>
+        <a href="about.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">About</a>
+        <a href="contact.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Contact</a>
+        <a href="#" class="bg-coffee-dark text-white px-4 py-2 rounded-full hover:bg-sunny-orange transition-all duration-300">Order Online</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="navToggle" aria-expanded="false" aria-label="Open menu" class="p-2 rounded-md focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white/95 w-full">
+      <div class="p-6">
+        <nav class="flex flex-col space-y-4">
+          <a href="index.html" class="text-coffee-dark text-lg">Home</a>
+          <a href="menu.html" class="text-coffee-dark text-lg">Menu</a>
+          <a href="gallery.html" class="text-coffee-dark text-lg">Food</a>
+          <a href="about.html" class="text-coffee-dark text-lg">About</a>
+          <a href="contact.html" class="text-coffee-dark text-lg">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gallery Hero -->
+  <section class="relative py-12 md:py-20 bg-gradient-to-r from-coffee-dark to-coffee-darker text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">Our Food Gallery</h1>
+      <p class="text-xl max-w-3xl mx-auto animate-slide-up">A visual journey through our most delicious creations, from morning pastries to evening treats.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Filter -->
+  <section class="py-8 bg-white shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8 animate-fade-in">
+        <h3 class="text-2xl font-bold text-coffee-darker mb-4">Browse by Category</h3>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button class="gallery-filter active-filter px-5 py-2 rounded-full bg-coffee-light text-coffee-dark hover:bg-coffee-medium transition-colors" data-filter="all">
+            All Photos
+          </button>
+          <button class="gallery-filter px-5 py-2 rounded-full bg-coffee-light text-coffee-dark hover:bg-coffee-medium transition-colors" data-filter="coffee">
+            Coffee Art
+          </button>
+          <button class="gallery-filter px-5 py-2 rounded-full bg-coffee-light text-coffee-dark hover:bg-coffee-medium transition-colors" data-filter="pastry">
+            Pastries
+          </button>
+          <button class="gallery-filter px-5 py-2 rounded-full bg-coffee-light text-coffee-dark hover:bg-coffee-medium transition-colors" data-filter="meals">
+            Meals
+          </button>
+          <button class="gallery-filter px-5 py-2 rounded-full bg-coffee-light text-coffee-dark hover:bg-coffee-medium transition-colors" data-filter="cafe">
+            Cafe Space
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Gallery -->
+  <main class="container mx-auto px-4 py-12">
+    <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Gallery items will be loaded here -->
+    </div>
+  </main>
+
+  <!-- Instagram Section -->
+  <section class="py-16 bg-gradient-to-r from-sunny-orange to-sunny-yellow text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-4 animate-slide-up">Follow Our Journey</h3>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Tag us <span class="font-bold">@sunnycafe</span> for a chance to be featured on our wall!</p>
+      <a href="https://instagram.com" target="_blank" class="inline-flex items-center bg-white text-coffee-darker px-8 py-4 rounded-full font-semibold hover:bg-coffee-light transition-all duration-300 hover:scale-105">
+        <i class="fab fa-instagram text-2xl mr-3"></i> Follow on Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Items -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center mb-12 text-coffee-darker">Featured This Month</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center animate-slide-in-left">
+          <div class="w-24 h-24 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-crown text-white text-3xl"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">Customer Favorite</h4>
+          <p class="text-coffee-dark">Our Caramel Macchiato has been voted the most Instagram-worthy drink this month!</p>
+        </div>
+        
+        <div class="text-center animate-slide-up">
+          <div class="w-24 h-24 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-leaf text-white text-3xl"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">Seasonal Special</h4>
+          <p class="text-coffee-dark">Try our new Pumpkin Spice Latte with real pumpkin puree and house-made spice blend.</p>
+        </div>
+        
+        <div class="text-center animate-slide-in-right">
+          <div class="w-24 h-24 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="fas fa-heart text-white text-3xl"></i>
+          </div>
+          <h4 class="text-xl font-bold mb-3">Behind the Scenes</h4>
+          <p class="text-coffee-dark">Watch our baristas create latte art every Saturday during our "Art in Coffee" sessions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-coffee-darker text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-2xl font-bold mb-4">
+            <span class="text-sunny-orange">Sunny</span> Cafe
+          </h4>
+          <p class="text-coffee-light">Warm coffee, fresh pastries, and cozy vibes since 2018.</p>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Home</a></li>
+            <li><a href="menu.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Full Menu</a></li>
+            <li><a href="gallery.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Food Gallery</a></li>
+            <li><a href="contact.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Visit Us</h5>
+          <p class="text-coffee-light">123 Sunny Street<br>Hometown, Country</p>
+          <p class="text-coffee-light mt-2">Open: Mon-Sat 7am-5pm</p>
+        </div>
+      </div>
+      <div class="text-center mt-8 pt-8 border-t border-coffee-dark/30">
+        <p>© 2025 Sunny Cafe — Crafted with <i class="fas fa-heart text-red-500 mx-1"></i> and fresh coffee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center lightbox-overlay">
+    <div class="relative max-w-4xl max-h-full mx-4">
+      <button id="closeLightbox" class="absolute -top-12 right-0 text-white text-3xl hover:text-sunny-yellow transition-colors">
+        <i class="fas fa-times"></i>
+      </button>
+      <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[80vh] rounded-lg">
+      <div id="lightboxCaption" class="text-white text-center mt-4 text-lg"></div>
+      <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-sunny-yellow transition-colors">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-3xl hover:text-sunny-yellow transition-colors">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Gallery Data
+    const galleryItems = [
+      {
+        id: 1,
+        src: "https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=800&auto=format&fit=crop",
+        alt: "Morning coffee and pastry",
+        category: "coffee",
+        caption: "Perfect start to the day with our signature blend"
+      },
+      {
+        id: 2,
+        src: "https://images.unsplash.com/photo-1495214783159-3503fd1b572d?q=80&w=800&auto=format&fit=crop",
+        alt: "Fresh bakery display",
+        category: "pastry",
+        caption: "Freshly baked pastries every morning"
+      },
+      {
+        id: 3,
+        src: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop",
+        alt: "Delicious breakfast spread",
+        category: "meals",
+        caption: "Hearty breakfast platter with local ingredients"
+      },
+      {
+        id: 4,
+        src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
+        alt: "Latte art closeup",
+        category: "coffee",
+        caption: "Handcrafted latte art by our expert baristas"
+      },
+      {
+        id: 5,
+        src: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=800&auto=format&fit=crop",
+        alt: "Cozy cafe interior",
+        category: "cafe",
+        caption: "Our cozy corner perfect for reading or working"
+      },
+      {
+        id: 6,
+        src: "https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop",
+        alt: "Croissants and coffee",
+        category: "pastry",
+        caption: "Buttery croissants paired with espresso"
+      },
+      {
+        id: 7,
+        src: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop",
+        alt: "Burger and fries",
+        category: "meals",
+        caption: "Our popular lunch special - Sunny Burger"
+      },
+      {
+        id: 8,
+        src: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop",
+        alt: "Pizza slice",
+        category: "meals",
+        caption: "Wood-fired pizza available on weekends"
+      },
+      {
+        id: 9,
+        src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=800&auto=format&fit=crop",
+        alt: "Fresh salad bowl",
+        category: "meals",
+        caption: "Fresh garden salad with house dressing"
+      },
+      {
+        id: 10,
+        src: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=800&auto=format&fit=crop",
+        alt: "Coffee beans",
+        category: "coffee",
+        caption: "Premium single-origin coffee beans"
+      },
+      {
+        id: 11,
+        src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=800&auto=format&fit=crop",
+        alt: "Matcha preparation",
+        category: "coffee",
+        caption: "Traditional matcha preparation"
+      },
+      {
+        id: 12,
+        src: "https://images.unsplash.com/photo-1576402187878-974f70c890a5?q=80&w=800&auto=format&fit=crop",
+        alt: "Smoothie bowl",
+        category: "meals",
+        caption: "Acai smoothie bowl with fresh fruits"
+      }
+    ];
+
+    // DOM Elements
+    const galleryGrid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightbox = document.getElementById('closeLightbox');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const filterButtons = document.querySelectorAll('.gallery-filter');
+    
+    let currentFilter = 'all';
+    let currentIndex = 0;
+    let filteredItems = [...galleryItems];
+
+    // Initialize Gallery
+    function initGallery() {
+      renderGallery();
+      setupEventListeners();
+    }
+
+    // Render gallery items
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      
+      filteredItems = currentFilter === 'all' 
+        ? galleryItems 
+        : galleryItems.filter(item => item.category === currentFilter);
+      
+      filteredItems.forEach((item, index) => {
+        const galleryItem = document.createElement('div');
+        galleryItem.className = 'group relative overflow-hidden rounded-xl animate-zoom-in';
+        galleryItem.style.animationDelay = `${index * 0.1}s`;
+        
+        galleryItem.innerHTML = `
+          <div class="aspect-square overflow-hidden rounded-xl">
+            <img src="${item.src}" 
+                 alt="${item.alt}" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 cursor-pointer"
+                 data-index="${index}">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <p class="text-white text-sm">${item.caption}</p>
+          </div>
+        `;
+        
+        galleryGrid.appendChild(galleryItem);
+      });
+      
+      // Add click event to images
+      document.querySelectorAll('#galleryGrid img').forEach((img, index) => {
+        img.addEventListener('click', () => openLightbox(index));
+      });
+    }
+
+    // Open lightbox
+    function openLightbox(index) {
+      currentIndex = index;
+      lightboxImage.src = filteredItems[currentIndex].src;
+      lightboxCaption.textContent = filteredItems[currentIndex].caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close lightbox
+    function closeLightboxFunc() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Navigate lightbox
+    function navigateLightbox(direction) {
+      currentIndex = (currentIndex + direction + filteredItems.length) % filteredItems.length;
+      lightboxImage.src = filteredItems[currentIndex].src;
+      lightboxCaption.textContent = filteredItems[currentIndex].caption;
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Filter buttons
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filter = this.dataset.filter;
+          
+          // Update active button
+          filterButtons.forEach(btn => {
+            btn.classList.remove('active-filter');
+            btn.classList.add('bg-coffee-light');
+          });
+          
+          this.classList.add('active-filter');
+          this.classList.remove('bg-coffee-light');
+          
+          // Update filter and render
+          currentFilter = filter;
+          renderGallery();
+        });
+      });
+      
+      // Lightbox controls
+      closeLightbox.addEventListener('click', closeLightboxFunc);
+      prevBtn.addEventListener('click', () => navigateLightbox(-1));
+      nextBtn.addEventListener('click', () => navigateLightbox(1));
+      
+      // Close lightbox on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightboxFunc();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      });
+      
+      // Close lightbox when clicking outside image
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightboxFunc();
+      });
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', initGallery);
+    
+    // Mobile nav toggle (expand/collapse, pushes content)
+    (function(){
+      const toggle = document.getElementById('navToggle');
+      const mobile = document.getElementById('mobileNav');
+      if (!toggle || !mobile) return;
+      const hamburgerSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
+      const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>';
+      function open(){ mobile.style.maxHeight = mobile.scrollHeight + 'px'; toggle.setAttribute('aria-expanded','true'); toggle.innerHTML = closeSVG; }
+      function close(){ mobile.style.maxHeight = '0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; }
+      toggle.innerHTML = hamburgerSVG;
+      toggle.addEventListener('click', ()=> { if(mobile.style.maxHeight && mobile.style.maxHeight !== '0px') close(); else open(); });
+      mobile.querySelectorAll('a').forEach(a=> a.addEventListener('click', close));
+      window.addEventListener('resize', ()=>{ if(window.innerWidth>=768){ mobile.style.maxHeight='0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; } });
+    })();
+  </script>
+</body>
+</html>

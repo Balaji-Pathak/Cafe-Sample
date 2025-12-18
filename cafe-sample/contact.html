@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunny Cafe — Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'poppins': ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            'coffee': {
+              'light': '#f5e9dc',
+              'medium': '#d4b896',
+              'dark': '#8b5a2b',
+              'darker': '#5d4037',
+            },
+            'sunny': {
+              'yellow': '#ffd54f',
+              'orange': '#ffb74d',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'slide-in-left': 'slideInLeft 0.7s ease-out',
+            'slide-in-right': 'slideInRight 0.7s ease-out',
+            'pulse-slow': 'pulse 3s infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            slideInLeft: {
+              '0%': { transform: 'translateX(-20px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            slideInRight: {
+              '0%': { transform: 'translateX(20px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    input, textarea {
+      transition: all 0.3s ease;
+    }
+    input:focus, textarea:focus {
+      box-shadow: 0 0 0 3px rgba(255, 183, 77, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-coffee-light text-coffee-darker font-poppins">
+  <!-- Header (responsive) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="logo text-2xl md:text-3xl font-bold text-coffee-darker">
+        <a href="index.html" class="flex items-center gap-2"><span class="text-sunny-orange">Sunny</span> Cafe</a>
+      </h1>
+
+      <nav id="mainNav" class="hidden md:flex nav items-center space-x-4 md:space-x-8">
+        <a href="index.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Home</a>
+        <a href="menu.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Menu</a>
+        <a href="gallery.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">Food</a>
+        <a href="about.html" class="text-coffee-dark hover:text-sunny-orange transition-colors duration-300 font-medium">About</a>
+        <a href="contact.html" class="text-sunny-orange font-semibold border-b-2 border-sunny-orange">Contact</a>
+        <a href="#" class="bg-coffee-dark text-white px-4 py-2 rounded-full hover:bg-sunny-orange transition-all duration-300">Order Online</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="navToggle" aria-expanded="false" aria-label="Open menu" class="p-2 rounded-md focus:outline-none">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 bg-white/95 w-full">
+      <div class="p-6">
+        <nav class="flex flex-col space-y-4">
+          <a href="index.html" class="text-coffee-dark text-lg">Home</a>
+          <a href="menu.html" class="text-coffee-dark text-lg">Menu</a>
+          <a href="gallery.html" class="text-coffee-dark text-lg">Food</a>
+          <a href="about.html" class="text-coffee-dark text-lg">About</a>
+          <a href="contact.html" class="text-coffee-dark text-lg">Contact</a>
+          <a href="#" class="mt-4 inline-block bg-coffee-dark text-white px-4 py-2 rounded-full">Order Online</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Contact Section -->
+  <section class="relative py-12 md:py-20 bg-gradient-to-r from-coffee-dark to-coffee-darker text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fade-in">Get In Touch</h1>
+      <p class="text-xl max-w-3xl mx-auto animate-slide-up">We'd love to hear from you! Whether you have questions, feedback, or just want to say hello.</p>
+    </div>
+  </section>
+
+  <!-- Contact Grid -->
+  <main class="container mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <!-- Visit Us Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 animate-slide-in-left">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-map-marker-alt text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-coffee-darker mb-2">Visit Us</h3>
+          <p class="text-coffee-medium">Come enjoy our cozy atmosphere</p>
+        </div>
+        
+        <div class="space-y-6">
+          <div class="flex items-start">
+            <i class="fas fa-map-pin text-sunny-orange text-xl mt-1 mr-4"></i>
+            <div>
+              <h4 class="font-bold text-coffee-darker">Address</h4>
+              <p class="text-coffee-dark">123 Sunny Street<br>Hometown, Country 12345</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <i class="fas fa-clock text-sunny-orange text-xl mt-1 mr-4"></i>
+            <div>
+              <h4 class="font-bold text-coffee-darker">Opening Hours</h4>
+              <p class="text-coffee-dark">
+                <span class="block">Monday - Friday: 6:30 AM - 6:00 PM</span>
+                <span class="block">Saturday - Sunday: 7:00 AM - 5:00 PM</span>
+              </p>
+            </div>
+          </div>
+          
+          <div class="mt-8">
+            <a href="https://maps.google.com" target="_blank" class="block w-full bg-coffee-dark text-white text-center py-3 rounded-full font-semibold hover:bg-sunny-orange transition-colors">
+              <i class="fas fa-directions mr-2"></i> Get Directions
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Info Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 animate-slide-up">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-phone-alt text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-coffee-darker mb-2">Contact Info</h3>
+          <p class="text-coffee-medium">Reach out through any channel</p>
+        </div>
+        
+        <div class="space-y-6">
+          <div class="flex items-start">
+            <i class="fas fa-phone text-sunny-orange text-xl mt-1 mr-4"></i>
+            <div>
+              <h4 class="font-bold text-coffee-darker">Call Us</h4>
+              <a href="tel:+15551234567" class="text-coffee-dark hover:text-sunny-orange transition-colors text-lg">+1 (555) 123-4567</a>
+              <p class="text-sm text-coffee-medium mt-1">For general inquiries and reservations</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <i class="fas fa-envelope text-sunny-orange text-xl mt-1 mr-4"></i>
+            <div>
+              <h4 class="font-bold text-coffee-darker">Email Us</h4>
+              <a href="mailto:hello@sunnycafe.example" class="text-coffee-dark hover:text-sunny-orange transition-colors">hello@sunnycafe.example</a>
+              <p class="text-sm text-coffee-medium mt-1">Response within 24 hours</p>
+            </div>
+          </div>
+          
+          <div class="flex items-start">
+            <i class="fab fa-whatsapp text-sunny-orange text-xl mt-1 mr-4"></i>
+            <div>
+              <h4 class="font-bold text-coffee-darker">WhatsApp</h4>
+              <a href="https://wa.me/15551234567" target="_blank" class="text-coffee-dark hover:text-sunny-orange transition-colors">+1 (555) 123-4567</a>
+              <p class="text-sm text-coffee-medium mt-1">Quick questions and orders</p>
+            </div>
+          </div>
+          
+          <div class="mt-8">
+            <a href="https://wa.me/15551234567" target="_blank" class="block w-full bg-green-600 text-white text-center py-3 rounded-full font-semibold hover:bg-green-700 transition-colors">
+              <i class="fab fa-whatsapp mr-2"></i> Message on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 animate-slide-in-right">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-sunny-orange rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-paper-plane text-white text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-coffee-darker mb-2">Send a Message</h3>
+          <p class="text-coffee-medium">We'll get back to you soon</p>
+        </div>
+        
+        <form id="contactForm" class="space-y-6">
+          <div>
+            <label for="name" class="block text-coffee-darker font-medium mb-2">Your Name *</label>
+            <input type="text" 
+                   id="name" 
+                   name="name" 
+                   required 
+                   class="w-full px-4 py-3 border border-coffee-medium rounded-lg focus:outline-none focus:border-sunny-orange">
+          </div>
+          
+          <div>
+            <label for="email" class="block text-coffee-darker font-medium mb-2">Email Address *</label>
+            <input type="email" 
+                   id="email" 
+                   name="email" 
+                   required 
+                   class="w-full px-4 py-3 border border-coffee-medium rounded-lg focus:outline-none focus:border-sunny-orange">
+          </div>
+          
+          <div>
+            <label for="subject" class="block text-coffee-darker font-medium mb-2">Subject</label>
+            <select id="subject" 
+                    name="subject" 
+                    class="w-full px-4 py-3 border border-coffee-medium rounded-lg focus:outline-none focus:border-sunny-orange">
+              <option value="general">General Inquiry</option>
+              <option value="reservation">Table Reservation</option>
+              <option value="catering">Catering Inquiry</option>
+              <option value="feedback">Feedback</option>
+              <option value="employment">Employment Opportunity</option>
+            </select>
+          </div>
+          
+          <div>
+            <label for="message" class="block text-coffee-darker font-medium mb-2">Your Message *</label>
+            <textarea id="message" 
+                      name="message" 
+                      rows="5" 
+                      required 
+                      class="w-full px-4 py-3 border border-coffee-medium rounded-lg focus:outline-none focus:border-sunny-orange"></textarea>
+          </div>
+          
+          <div class="text-sm text-coffee-medium">
+            <p>This form will open an email in your mail client. For orders, please call us or use WhatsApp.</p>
+          </div>
+          
+          <button type="submit" 
+                  class="w-full bg-sunny-orange text-white py-3 rounded-full font-semibold hover:bg-sunny-yellow hover:scale-105 transition-all duration-300">
+            Send Message <i class="fas fa-paper-plane ml-2"></i>
+          </button>
+        </form>
+        
+        <!-- Success Message (hidden by default) -->
+        <div id="successMessage" class="hidden mt-6 p-4 bg-green-100 text-green-800 rounded-lg text-center">
+          <i class="fas fa-check-circle text-2xl mb-2"></i>
+          <p class="font-semibold">Message sent successfully!</p>
+          <p class="text-sm">We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Map Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Find Us Here</h2>
+      
+      <div class="rounded-2xl overflow-hidden shadow-2xl animate-slide-up">
+        <!-- Map Placeholder - In a real site, you'd embed Google Maps here -->
+        <div class="bg-coffee-light h-96 flex items-center justify-center">
+          <div class="text-center">
+            <i class="fas fa-map-marked-alt text-coffee-medium text-6xl mb-4"></i>
+            <h3 class="text-2xl font-bold text-coffee-darker mb-2">123 Sunny Street</h3>
+            <p class="text-coffee-dark">Hometown, Country 12345</p>
+            <a href="https://maps.google.com" target="_blank" class="inline-block mt-4 bg-sunny-orange text-white px-6 py-2 rounded-full hover:bg-sunny-yellow transition-colors">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16 bg-coffee-light">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-coffee-darker animate-fade-in">Frequently Asked Questions</h2>
+      
+      <div class="max-w-3xl mx-auto space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="bg-white rounded-xl overflow-hidden animate-slide-up">
+          <button class="faq-question w-full text-left p-6 font-semibold text-coffee-darker flex justify-between items-center hover:bg-coffee-light/50 transition-colors">
+            <span>Do you take reservations?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 text-coffee-dark">
+            <p>Yes! We accept reservations for groups of 6 or more. For smaller groups, we operate on a first-come, first-served basis. You can call us or use the contact form above to make a reservation.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ Item 2 -->
+        <div class="bg-white rounded-xl overflow-hidden animate-slide-up" style="animation-delay: 0.1s">
+          <button class="faq-question w-full text-left p-6 font-semibold text-coffee-darker flex justify-between items-center hover:bg-coffee-light/50 transition-colors">
+            <span>Do you have vegetarian/vegan options?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 text-coffee-dark">
+            <p>Absolutely! We offer a variety of vegetarian and vegan options, including plant-based milk alternatives for coffee, vegan pastries, and several breakfast/lunch options. Check our menu or ask our staff for recommendations.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ Item 3 -->
+        <div class="bg-white rounded-xl overflow-hidden animate-slide-up" style="animation-delay: 0.2s">
+          <button class="faq-question w-full text-left p-6 font-semibold text-coffee-darker flex justify-between items-center hover:bg-coffee-light/50 transition-colors">
+            <span>Is there parking available?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 text-coffee-dark">
+            <p>We have limited street parking available in front of the cafe. There's also a public parking lot one block away on Maple Street that offers 2 hours of free parking.</p>
+          </div>
+        </div>
+        
+        <!-- FAQ Item 4 -->
+        <div class="bg-white rounded-xl overflow-hidden animate-slide-up" style="animation-delay: 0.3s">
+          <button class="faq-question w-full text-left p-6 font-semibold text-coffee-darker flex justify-between items-center hover:bg-coffee-light/50 transition-colors">
+            <span>Do you offer catering for events?</span>
+            <i class="fas fa-chevron-down transition-transform"></i>
+          </button>
+          <div class="faq-answer hidden px-6 pb-6 text-coffee-dark">
+            <p>Yes, we offer catering services for meetings, parties, and special events. Our catering menu includes coffee stations, pastry platters, breakfast boxes, and more. Please contact us at least 48 hours in advance for catering inquiries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media Section -->
+  <section class="py-16 bg-gradient-to-r from-sunny-orange to-sunny-yellow text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-4 animate-slide-up">Connect With Us</h3>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Follow our journey and stay updated on specials and events</p>
+      
+      <div class="flex justify-center space-x-6 mb-8">
+        <a href="https://instagram.com" target="_blank" class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors text-2xl">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://facebook.com" target="_blank" class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors text-2xl">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors text-2xl">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </div>
+      
+      <p class="text-lg">Tag us <span class="font-bold">@sunnycafe</span> in your photos for a chance to be featured!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-coffee-darker text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h4 class="text-2xl font-bold mb-4">
+            <span class="text-sunny-orange">Sunny</span> Cafe
+          </h4>
+          <p class="text-coffee-light">Warm coffee, fresh pastries, and cozy vibes since 2018.</p>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Quick Links</h5>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Home</a></li>
+            <li><a href="menu.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Full Menu</a></li>
+            <li><a href="gallery.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">Food Gallery</a></li>
+            <li><a href="about.html" class="text-coffee-light hover:text-sunny-yellow transition-colors">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-xl font-bold mb-4">Business Hours</h5>
+          <p class="text-coffee-light">
+            Monday - Friday: 6:30am - 6:00pm<br>
+            Saturday - Sunday: 7:00am - 5:00pm<br>
+            <span class="text-sm text-coffee-medium mt-2 block">Closed on major holidays</span>
+          </p>
+        </div>
+      </div>
+      <div class="text-center mt-8 pt-8 border-t border-coffee-dark/30">
+        <p>© 2025 Sunny Cafe — Crafted with <i class="fas fa-heart text-red-500 mx-1"></i> and fresh coffee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Enhanced Contact Form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      // In a real application, you would send this data to a server
+      // For this example, we'll simulate a successful submission
+      
+      // Show success message
+      const successMessage = document.getElementById('successMessage');
+      successMessage.classList.remove('hidden');
+      successMessage.classList.add('animate-fade-in');
+      
+      // Clear form (optional)
+      setTimeout(() => {
+        document.getElementById('contactForm').reset();
+      }, 1000);
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        successMessage.classList.add('hidden');
+      }, 5000);
+      
+      // For the original functionality to open email client:
+      const emailSubject = encodeURIComponent(`${subject} - Website Inquiry from ${name}`);
+      const emailBody = encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`);
+      window.location.href = `mailto:hello@sunnycafe.example?subject=${emailSubject}&body=${emailBody}`;
+      
+      return false;
+    });
+    
+    // FAQ Toggle Functionality
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', function() {
+        const answer = this.nextElementSibling;
+        const icon = this.querySelector('i');
+        
+        // Toggle answer visibility
+        if (answer.classList.contains('hidden')) {
+          answer.classList.remove('hidden');
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          answer.classList.add('hidden');
+          icon.style.transform = 'rotate(0deg)';
+        }
+        
+        // Close other open FAQs (optional)
+        document.querySelectorAll('.faq-question').forEach(otherButton => {
+          if (otherButton !== this) {
+            const otherAnswer = otherButton.nextElementSibling;
+            const otherIcon = otherButton.querySelector('i');
+            otherAnswer.classList.add('hidden');
+            otherIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+      });
+    });
+    
+    // Simple animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in');
+        }
+      });
+    }, observerOptions);
+
+    // Observe elements for scroll animations
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+    });
+
+    // Mobile nav toggle (expand/collapse, pushes content)
+    (function(){
+      const toggle = document.getElementById('navToggle');
+      const mobile = document.getElementById('mobileNav');
+      if (!toggle || !mobile) return;
+      const hamburgerSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>';
+      const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-coffee-darker" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>';
+      function open(){ mobile.style.maxHeight = mobile.scrollHeight + 'px'; toggle.setAttribute('aria-expanded','true'); toggle.innerHTML = closeSVG; }
+      function close(){ mobile.style.maxHeight = '0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; }
+      toggle.innerHTML = hamburgerSVG;
+      toggle.addEventListener('click', ()=> { if(mobile.style.maxHeight && mobile.style.maxHeight !== '0px') close(); else open(); });
+      mobile.querySelectorAll('a').forEach(a=> a.addEventListener('click', close));
+      window.addEventListener('resize', ()=>{ if(window.innerWidth>=768){ mobile.style.maxHeight='0px'; toggle.setAttribute('aria-expanded','false'); toggle.innerHTML = hamburgerSVG; } });
+    })();
+  </script>
+</body>
+</html>
